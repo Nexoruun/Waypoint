@@ -1,0 +1,4 @@
+# Only the public overview belongs in this repository.
+*
+!.gitignore
+!README.md
