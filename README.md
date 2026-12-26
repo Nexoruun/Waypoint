@@ -18,4 +18,4 @@ In Final Fantasy Tactics, for example, moving and acting are separate controls. 
 
 Compatibility varies by game edition and update. Some controls are experimental. If a public build becomes available, this page will link to the release notes, supported versions and download.
 
-Waypoint is an independent project by [Phillip Oiwoh](https://phillip.oiwoh.com/).
+Waypoint is an independent project by [Nexoruun](https://github.com/Nexoruun).
