@@ -2,48 +2,53 @@
 
 By Phillip Oiwoh
 
-Waypoint is a Windows desktop application for offline, single-player games. It brings game profiles, configurable controls and keyboard shortcuts together in one library. You can find an installed game, check which edition Waypoint recognises and choose the controls you want to use while playing.
+Waypoint is a Windows trainer for offline, single-player games. It brings games from different launchers into one library and shows the controls and keyboard shortcuts available for each supported edition.
 
-**Preview only.** I’m still developing Waypoint. The source and executable are private, and there’s no public download.
+**Private preview · v0.166.0**
 
-[Portfolio case study](https://phillip.oiwoh.com/projects/waypoint) · [Project updates](https://github.com/Nexoruun/Waypoint)
+This repository is a showcase. The trainer and its source code are private. There’s no public download.
 
-## What I learned about game memory
+[Read the case study](https://phillip.oiwoh.com/projects/waypoint) · [Browse the screenshots](https://phillip.oiwoh.com/projects/waypoint#screens)
 
-I started building Waypoint to learn how to read and manipulate game memory. One of my first lessons came from *Final Fantasy Tactics: The Ivalice Chronicles*. At full health, a character’s current and maximum HP were identical. Watching which value dropped when they took damage told me more than looking at either number on its own.
+## Why I built Waypoint
 
-Changing the current HP in memory let me heal a character. Keeping them alive was trickier. Even if Waypoint restored their health after every hit, a single blow could still take them down to zero. I had to account for when the game checked for a knockout and when Waypoint applied the change.
+I started Waypoint while playing *Final Fantasy Tactics: The Ivalice Chronicles*. I wanted to learn how changing data in game memory affects what happens on screen. One of my first questions was whether I could move twice in a turn and still attack only once. We made movement and actions separate controls, so I could choose which limit to change.
 
-Timing also changed how a fight played out. To defeat an enemy in one hit, I first set every enemy’s HP to one. It worked, but I’d changed the whole battle before I’d even picked a target. Changing the damage as the hit landed let me leave the other enemies alone. I kept both options in Waypoint.
+I chose the behaviours I wanted, tested them while playing and reported where the results surprised me. I used Codex to research how the games stored their data, write most of the code and run checks.
 
-## From one game to a library
+## From my library to a battle
 
-As I added more games, I wanted to keep the things I did every time in one place. I built the library in C# with Windows Forms. It looks for local installations from Steam, Epic Games, Ubisoft Connect and the EA app. I can press **Ctrl+F** to find a game or keep it in my favourites.
+**Finding games.** Waypoint follows the folder paths recorded by Steam and Epic Games. For Ubisoft Connect and the EA app, it checks Windows installation records. I can search across drives with **Ctrl+F** and mark games as favourites.
 
-![Waypoint game library](https://phillip.oiwoh.com/projects/waypoint/library.png)
+![Waypoint’s library showing installed games from multiple launchers](https://phillip.oiwoh.com/projects/waypoint/library.png)
 
-Finding a game is only the first step. The 2013 and 2026 PC editions of *Final Fantasy VII* store the party’s information differently. Each needs its own profile. Even within a single release, *Baldur’s Gate 3* has separate profiles for DirectX 11 and Vulkan.
+**Matching a profile.** A game can appear in the library before it has compatible controls. Each profile describes the edition Waypoint expects and the controls it offers. For *Tactics*, Waypoint checks the Steam installation folder for the expected game program.
 
-Waypoint checks the running game against the selected profile before enabling its controls. If a game update changes the build, I may need to revise that profile.
+![Final Fantasy Tactics profile with controls and shortcut assignments](https://phillip.oiwoh.com/projects/waypoint/profile.png)
 
-![Game profile and available controls](https://phillip.oiwoh.com/projects/waypoint/profile.png)
+**Reading the battle.** Once I connect during a battle, Waypoint can tell which side each unit is on and compare its current health with its maximum. **Restore HP** heals injured allies who are still standing. It leaves enemies and fallen allies alone.
 
-![Supported edition and compatibility information](https://phillip.oiwoh.com/projects/waypoint/compatibility.png)
+## What changed as I played
 
-## Shortcuts I can change
+- **Final Fantasy Tactics** — Setting every enemy to one HP changed the battle before I picked a target. I kept **Enemies at 1 HP** and **One-Hit Kills** separate. With only the second control on, I took down an enemy in one hit even though it had more health than my attack would normally take away.
+- **Final Fantasy IV** — The experience multiplier worked for one battle, then Waypoint disconnected. It now remembers my setting and shows **Waiting for data** until it can confirm the player data again.
+- **Divinity: Original Sin 2** — My companions made a solo session look like multiplayer. We changed Waypoint to count connected players instead of party assignments.
+- **Final Fantasy VII** — The 2013 and 2026 PC editions share a name but store party data differently. Each has its own profile.
 
-I can assign a function key from **F1** through **F12** or choose **None** to clear a shortcut. Waypoint checks for conflicts within that game and remembers my choices locally. That lets me reuse a key in another game without changing my setup for Tactics.
+![Compatibility view showing the supported game edition and build](https://phillip.oiwoh.com/projects/waypoint/compatibility.png)
 
-![Configuring a game shortcut in Waypoint](https://phillip.oiwoh.com/projects/waypoint/shortcuts.png)
+## Controls and preferences
 
-I added a compact layout for games with a long list of controls. After saving that preference I can close Waypoint, reopen it and pick up where I left off.
+I can assign **F1** through **F12** or choose **None** to clear a shortcut. Waypoint checks for conflicts within each game, so I can reuse a key in another game. It saves shortcuts and layout preferences locally.
 
-![General settings in Waypoint](https://phillip.oiwoh.com/projects/waypoint/settings.png)
+![Assigning a shortcut in Waypoint](https://phillip.oiwoh.com/projects/waypoint/shortcuts.png)
 
-## Current support
+![Waypoint preferences, including compact rows for longer control lists](https://phillip.oiwoh.com/projects/waypoint/settings.png)
 
-The Windows x64 preview (v0.166.0) includes **36 library entries and 46 profiles**. Some entries cover several editions or launch options. A scan can also find games that have no profile yet.
+## Preview status
 
-The app uses .NET Framework 4.8. Direct RimWorld support also requires the x64 .NET 10 runtime.
+The Windows x64 preview includes **36 library entries and 46 profiles**. Some games have more than one launch option. *Baldur’s Gate 3*, for example, has separate profiles for DirectX 11 and Vulkan.
 
-I’m still checking individual controls in gameplay and reviewing compatibility as games change. Experimental controls may behave differently between builds. Changes to items or progress can carry over into a save, so I keep a separate save slot when trying them.
+We ran 26 catalogue checks and 23 desktop checks, including a check for conflicting shortcuts. Individual controls still need testing in the matching game editions. The screenshots show a sample library.
+
+Waypoint uses C# and Windows Forms on .NET Framework 4.8. Direct RimWorld support also requires the x64 .NET 10 runtime. Changes to items or progress can carry over into a save, so I keep a separate save slot for testing.
